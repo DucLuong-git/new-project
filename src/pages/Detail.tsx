@@ -1,43 +1,57 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import axios from 'axios'
+import type { INode } from '../interface/INode'
 
 function Detail() {
+  const {id}=useParams<{id:string}>()
+  const [detail,setDetail]=useState<INode | null>(null)
+  useEffect(()=>{
+    const getTaskById=async()=>{
+      try {
+        if(!id)
+          return
+        const {data}=await axios.get(`http://localhost:3000/notes/${id}`)
+        if(data)
+          setDetail(data)
+      } catch (error) {
+        console.log(error)
+      }
+    }
+    getTaskById()
+  },[id])
   return (
     <div className="max-w-3xl mx-auto p-6">
       <h2 className="text-2xl font-bold mb-4">Chi tiết sản phẩm</h2>
 
       <div className="bg-white shadow rounded p-6 space-y-3">
-
+      
         <div>
-          <span className="font-semibold">ID:</span> 1
+          <span className="font-semibold">ID</span> {detail?.id}
         </div>
 
         <div>
-          <span className="font-semibold">Title:</span> Học React
+          <span className="font-semibold">Title:</span> {detail?.title}
         </div>
 
         <div>
-          <span className="font-semibold">Due Date:</span> 2025-03-01
+          <span className="font-semibold">contente:</span> {detail?.content}
         </div>
 
         <div>
-          <span className="font-semibold">Priority:</span>
+          <span className="font-semibold">pinned:</span>
           <span className="ml-2 bg-red-100 text-red-600 px-2 py-1 rounded">
-            High
+            {detail?.pinned}
           </span>
         </div>
 
         <div>
-          <span className="font-semibold">Status:</span>
+          <span className="font-semibold">tag:</span>
           <span className="ml-2 bg-gray-200 text-gray-700 px-2 py-1 rounded">
-            Chưa hoàn thành
+            {detail?.tag}
           </span>
         </div>
 
-        <div className="pt-3">
-          <button className="bg-gray-500 text-white px-4 py-2 rounded">
-            Quay lại
-          </button>
-        </div>
 
       </div>
     </div>

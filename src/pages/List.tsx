@@ -75,9 +75,9 @@ function List() {
               </td>
 
               <td className="border p-2 space-x-1">
-                <button className="bg-green-500 text-white px-2 py-1 rounded hover:bg-green-600">
+                <Link to={`/notes/detail/${item.id}`} className="bg-green-500 text-white px-2 py-1 rounded hover:bg-green-600">
                   Chi tiết
-                </button>
+                </Link>
 
                 <Link to={`/notes/edit/${item.id}`} className="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
                   Sửa
