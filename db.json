@@ -1,0 +1,32 @@
+{
+  "notes": [
+    {
+      "title": "Học HTML",
+      "content": "Ghi nhớ các thẻ cơ bản ok okom",
+      "pinned": "yes",
+      "tag": "Backend",
+      "id": 1
+    },
+    {
+      "title": "tsscrip",
+      "content": "Trong những năm gần đây, pickleball đang nổi lên như một ",
+      "pinned": "yes",
+      "tag": "Frontend",
+      "id": 2
+    }
+  ],
+  "users": [
+    {
+      "email": "lt1739274@gmail.com",
+      "password": "$2a$10$BYCut/Q5Rhv1xmOKmKIYGOWOO2lHlmHfGyrPSmJs5bsjiMEBKsg32",
+      "name": "luong",
+      "id": 1
+    },
+    {
+      "email": "jaja@gmail.com",
+      "password": "$2a$10$QH8tRby.4O.1ECul61JTPexl8U355CMi37jS8gDQBsfI9ZXJAy0Vq",
+      "name": "vu van a",
+      "id": 2
+    }
+  ]
+}
